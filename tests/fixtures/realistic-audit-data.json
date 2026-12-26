@@ -1,0 +1,230 @@
+{
+  "schema_version": "1",
+  "audit": {
+    "url": "https://pinecrestcalldesk.example",
+    "brand_name": "Pinecrest Call Desk 24/7",
+    "date": "2026-02-10",
+    "business_type": "Agency/Services (answering service for small clinics)",
+    "pages_analyzed": 5,
+    "measurement_mode": "both",
+    "fetched_as": "GPTBot, ClaudeBot, PerplexityBot and an ordinary browser",
+    "site_platform": {
+      "name": "custom",
+      "evidence": "The raw homepage is <div id=\"root\"></div> plus one hashed script; no builder's file addresses."
+    },
+    "tool": "a coding assistant"
+  },
+  "scores": {
+    "overall": 25,
+    "categories": {
+      "ai_citability": 21,
+      "brand_authority": 6,
+      "content_eeat": 43,
+      "technical": 46,
+      "schema": 4,
+      "platform_optimization": 25
+    },
+    "platforms": {
+      "google_aio": 28,
+      "chatgpt": 25,
+      "perplexity": 22,
+      "gemini": 18,
+      "bing_copilot": 27
+    }
+  },
+  "crawler_access": {
+    "Googlebot": {
+      "status": "Allowed",
+      "platform": "Google Search / AI Overviews",
+      "evidence_label": "measured"
+    },
+    "GPTBot": {
+      "status": "Allowed",
+      "platform": "ChatGPT (training)",
+      "evidence_label": "measured"
+    },
+    "ClaudeBot": {
+      "status": "Allowed",
+      "platform": "Claude",
+      "evidence_label": "measured"
+    },
+    "PerplexityBot": {
+      "status": "Allowed",
+      "platform": "Perplexity",
+      "evidence_label": "measured"
+    },
+    "Google-Extended": {
+      "status": "Could not verify",
+      "platform": "Gemini",
+      "evidence_label": "could-not-verify"
+    }
+  },
+  "executive_summary": "Pinecrest Call Desk 24/7 reads well to a person and is close to invisible to an AI assistant. The whole site is built in the visitor's browser by JavaScript, so requests sent as GPTBot, ClaudeBot and PerplexityBot each received an empty 3.1 KB shell with none of the home page's 1,400 words of copy. There is no JSON-LD structured data, no sitemap & no llms.txt. The strengths are real: the user agents tested were not blocked, and pricing is stated plainly.",
+  "not_measured": [
+    "Core Web Vitals field data",
+    "indexing in Google itself",
+    "how the real crawlers are treated by the firewall"
+  ],
+  "findings": [
+    {
+      "id": "TECH-JS-ONLY-CONTENT",
+      "severity": "critical",
+      "category": "technical",
+      "evidence_label": "measured",
+      "evidence": "Requests sent as GPTBot, ClaudeBot and PerplexityBot each got HTTP 200 and the identical 3,104-byte shell (`<div id=\"root\"></div>`), with no body text.",
+      "pages": [
+        "https://pinecrestcalldesk.example/",
+        "https://pinecrestcalldesk.example/pricing"
+      ],
+      "description": "Measured: requests sent as GPTBot, ClaudeBot and PerplexityBot each returned the identical 3,104-byte shell with no body text."
+    },
+    {
+      "id": "SCHEMA-NONE",
+      "severity": "critical",
+      "category": "schema",
+      "evidence_label": "measured",
+      "evidence": "Zero JSON-LD on all 5 pages, before and after rendering. The same check found 2 blocks on a page known to have them.",
+      "pages": [
+        "https://pinecrestcalldesk.example/"
+      ],
+      "description": "Measured: zero JSON-LD on all 5 pages, before and after rendering, and no microdata or RDFa in the raw HTML."
+    },
+    {
+      "id": "BRAND-FEW-THIRD-PARTY-MENTIONS",
+      "severity": "critical",
+      "category": "brand_authority",
+      "evidence_label": "search-based",
+      "evidence": "Not found in 7 web searches plus the Wikipedia API. Web search indexes LinkedIn and YouTube poorly, so this is not confirmed absence.",
+      "pages": [],
+      "description": "Search-based, not a direct measurement: not found in 7 web searches plus the Wikipedia API. No LinkedIn page, YouTube channel, review listing or third-party mention surfaced."
+    },
+    {
+      "id": "EEAT-ABOUT-WEAK",
+      "severity": "critical",
+      "category": "content_eeat",
+      "evidence_label": "measured",
+      "evidence": "The only name is 'Dana, the operator', once, with no surname, bio or credentials.",
+      "pages": [
+        "https://pinecrestcalldesk.example/"
+      ],
+      "description": "Measured: the only name is 'Dana, the operator', once. No testimonials, named clients or outcome numbers."
+    },
+    {
+      "id": "TECH-SOFT-404",
+      "severity": "high",
+      "category": "technical",
+      "evidence_label": "measured",
+      "evidence": "https://pinecrestcalldesk.example/no-such-page-81 returned the home shell with status 200.",
+      "pages": [
+        "https://pinecrestcalldesk.example/no-such-page-81"
+      ],
+      "description": "Measured: a made-up address returns the home shell with status 200, so sitemap.xml and llms.txt appear to exist and do not."
+    },
+    {
+      "id": "TECH-DUPLICATE-HOST",
+      "severity": "high",
+      "category": "technical",
+      "evidence_label": "measured",
+      "evidence": "www returns 200 with the same content, no redirect and no <link rel=\"canonical\">.",
+      "pages": [
+        "https://www.pinecrestcalldesk.example/"
+      ],
+      "description": "Measured: www returns 200 with the same content, no redirect and no <link rel=\"canonical\"> tag."
+    },
+    {
+      "id": "CITE-FAQ-ANSWERS-NOT-IN-HTML",
+      "severity": "high",
+      "category": "ai_citability",
+      "evidence_label": "measured",
+      "evidence": "All 6 questions render and none of the answers appear in the rendered text; they exist only inside the JavaScript bundle.",
+      "pages": [
+        "https://pinecrestcalldesk.example/"
+      ],
+      "description": "Measured: all 6 questions render and none of the answers appear in the rendered text."
+    },
+    {
+      "id": "CUSTOM-CONTENT-TERMS-CONTRADICT-PRIVACY",
+      "title": "Terms contradict the Privacy Policy",
+      "severity": "high",
+      "category": "content_eeat",
+      "evidence_label": "measured",
+      "evidence": "The Terms say \"we may share or sell chat transcripts\"; the Privacy Policy says \"your details are never sold\".",
+      "pages": [
+        "https://pinecrestcalldesk.example/terms",
+        "https://pinecrestcalldesk.example/privacy"
+      ],
+      "why_it_matters": "Two of your own pages promise opposite things. That is a legal question, not only a search one.",
+      "description": "Measured: the Terms allow chat transcripts to be sold while the Privacy Policy says personal information is never sold."
+    },
+    {
+      "id": "CUSTOM-CONTENT-UNSOURCED-CLAIMS",
+      "title": "Unsourced performance claims",
+      "severity": "high",
+      "category": "content_eeat",
+      "evidence_label": "measured",
+      "evidence": "\"Handle 8x more calls\" and \"results within the first week\" carry no source.",
+      "pages": [
+        "https://pinecrestcalldesk.example/"
+      ],
+      "why_it_matters": "Claims with no source are skipped by assistants and doubted by customers.",
+      "description": "Measured: 'Handle 8x more calls' and 'results within the first week' carry no source."
+    },
+    {
+      "id": "TECH-ROBOTS-NO-AI-RULES",
+      "severity": "medium",
+      "category": "technical",
+      "evidence_label": "measured",
+      "evidence": "robots.txt has 3 groups: Googlebot, Bingbot and *.",
+      "pages": [
+        "https://pinecrestcalldesk.example/robots.txt"
+      ],
+      "description": "Measured: AI crawlers are allowed only through the wildcard rule."
+    },
+    {
+      "id": "TECH-SECURITY-HEADERS",
+      "severity": "medium",
+      "category": "technical",
+      "evidence_label": "measured",
+      "evidence": "HTTPS and HSTS present; Content-Security-Policy, X-Frame-Options and three others absent.",
+      "pages": [
+        "https://pinecrestcalldesk.example/"
+      ],
+      "description": "Measured: HTTPS and HSTS present; CSP, X-Frame-Options and three others absent; hashed assets are served with max-age=0."
+    },
+    {
+      "id": "BRAND-GBP-MISSING-OR-UNCLAIMED",
+      "severity": "medium",
+      "category": "brand_authority",
+      "evidence_label": "could-not-verify",
+      "evidence": "The map search did not load for either attempt.",
+      "pages": [],
+      "description": "Could not verify Bing indexing, Google Business Profile or Bing Places. This is not a pass."
+    },
+    {
+      "id": "CUSTOM-TECH-AI-AGENTS-NOT-BLOCKED",
+      "title": "The 3 AI user agents tested were not blocked",
+      "severity": "pass",
+      "category": "technical",
+      "evidence_label": "measured",
+      "evidence": "Requests sent as GPTBot, ClaudeBot and PerplexityBot from an ordinary IP address each received HTTP 200.",
+      "pages": [
+        "https://pinecrestcalldesk.example/"
+      ],
+      "why_it_matters": "Nothing in the way of the crawlers was seen.",
+      "description": "Measured: requests sent as GPTBot, ClaudeBot and PerplexityBot from an ordinary IP address each received HTTP 200 and the same bytes as a browser."
+    },
+    {
+      "id": "CUSTOM-CONTENT-PRICING-CLEAR",
+      "title": "Pricing and legal details are complete and honest",
+      "severity": "pass",
+      "category": "content_eeat",
+      "evidence_label": "measured",
+      "evidence": "Three monthly plans and the setup fee are stated; the copy says the AI \"never claims to be a person\".",
+      "pages": [
+        "https://pinecrestcalldesk.example/pricing"
+      ],
+      "why_it_matters": "Assistants can answer 'what does it cost?' from your own page.",
+      "description": "Measured from the site copy: three monthly plans and the setup fee are stated; address, phone, email and three dated policies are present."
+    }
+  ]
+}

@@ -1,0 +1,179 @@
+{
+  "catalog_version": "1",
+  "findings": [
+    {
+      "id": "TECH-BOT-CHALLENGE",
+      "category": "technical",
+      "default_title": "A firewall shows AI crawlers a challenge page instead of the site",
+      "why_it_matters": "AI search tools may be receiving a security check instead of your pages. If they cannot read the site, they cannot recommend it."
+    },
+    {
+      "id": "TECH-AI-CRAWLERS-BLOCKED",
+      "category": "technical",
+      "default_title": "robots.txt tells AI crawlers to stay out",
+      "why_it_matters": "A file on your site asks AI crawlers not to read it, and most of them obey. Assistants then answer without your pages."
+    },
+    {
+      "id": "TECH-ROBOTS-MISSING",
+      "category": "technical",
+      "default_title": "There is no real robots.txt",
+      "why_it_matters": "This small file tells crawlers what they may read and where your list of pages is. Without it they have to guess."
+    },
+    {
+      "id": "TECH-ROBOTS-NO-AI-RULES",
+      "category": "technical",
+      "default_title": "robots.txt names no AI crawler or no sitemap",
+      "why_it_matters": "Your robots.txt works, but it does not say what you want AI crawlers to do or where your list of pages is. Crawlers are left to assume."
+    },
+    {
+      "id": "TECH-JS-ONLY-CONTENT",
+      "category": "technical",
+      "default_title": "The page text only exists after JavaScript runs",
+      "why_it_matters": "Many AI crawlers read the page as it is first sent and do not run its scripts. They receive an almost empty page, so nothing you wrote can be quoted."
+    },
+    {
+      "id": "TECH-NOINDEX-HEAD",
+      "category": "technical",
+      "default_title": "Pages tell search engines not to list them",
+      "why_it_matters": "A hidden instruction asks search engines to leave these pages out. AI answers that rely on search results then leave them out too."
+    },
+    {
+      "id": "TECH-SITEMAP-MISSING",
+      "category": "technical",
+      "default_title": "There is no sitemap",
+      "why_it_matters": "A sitemap is the list search engines use to find all your pages. Without one, some pages may never be found."
+    },
+    {
+      "id": "TECH-SITEMAP-FAKE",
+      "category": "technical",
+      "default_title": "The sitemap address returns something that is not a sitemap",
+      "why_it_matters": "Search engines ask for your list of pages and get an ordinary web page back. It looks as if a sitemap exists, so nobody notices that it does not."
+    },
+    {
+      "id": "TECH-LLMS-TXT-MISSING",
+      "category": "technical",
+      "default_title": "There is no llms.txt",
+      "why_it_matters": "This is a short plain-text guide to a site for AI tools. It is a proposal that not every tool reads, so its absence is a small gap."
+    },
+    {
+      "id": "TECH-LLMS-TXT-FAKE",
+      "category": "technical",
+      "default_title": "The llms.txt address returns something else",
+      "why_it_matters": "The site answers as if it had this guide for AI tools, but sends a web page instead. A tool that asks for it gets the wrong thing."
+    },
+    {
+      "id": "TECH-SOFT-404",
+      "category": "technical",
+      "default_title": "Pages that do not exist answer as if they did",
+      "why_it_matters": "When someone asks for a page that is not there, your site says \"here it is\" and shows another one. Search engines waste their time on pages that do not exist, and real problems stay hidden."
+    },
+    {
+      "id": "TECH-CANONICAL-MISSING",
+      "category": "technical",
+      "default_title": "Pages do not name their main address",
+      "why_it_matters": "The same page can often be reached at several addresses. This tag says which one is the real one, so that credit is not split between copies."
+    },
+    {
+      "id": "TECH-DUPLICATE-HOST",
+      "category": "technical",
+      "default_title": "The site answers on more than one address without redirecting",
+      "why_it_matters": "Search engines see two copies of your site, such as one with www and one without. They have to pick one, and links to the other count for less."
+    },
+    {
+      "id": "TECH-META-DESCRIPTION-MISSING",
+      "category": "technical",
+      "default_title": "Pages have no meta description",
+      "why_it_matters": "This is the short summary that search engines can show under your link. Without it they pick a sentence from the page themselves."
+    },
+    {
+      "id": "TECH-SECURITY-HEADERS",
+      "category": "technical",
+      "default_title": "Standard security headers are missing",
+      "why_it_matters": "These are short instructions that help browsers protect your visitors. They are good upkeep more than a direct boost in AI answers."
+    },
+    {
+      "id": "SCHEMA-NONE",
+      "category": "schema",
+      "default_title": "No structured data on any page",
+      "why_it_matters": "Structured data is a short, machine-readable description of who you are and what you do. Without it, assistants have to work that out from the text."
+    },
+    {
+      "id": "SCHEMA-ORG-MISSING",
+      "category": "schema",
+      "default_title": "Structured data does not say who the business is",
+      "why_it_matters": "The site has some machine-readable data, but none that names the business behind it. That is the part assistants need to connect the site with you."
+    },
+    {
+      "id": "SCHEMA-LOCALBUSINESS-MISSING",
+      "category": "schema",
+      "default_title": "A local business with no LocalBusiness data",
+      "why_it_matters": "This data tells assistants where you are, when you are open and how to call you. Without it they rely on other sites, which may be out of date."
+    },
+    {
+      "id": "SCHEMA-FAQ-MISSING",
+      "category": "schema",
+      "default_title": "The FAQ has no FAQ data",
+      "why_it_matters": "You already answer common questions on the page, but nothing tells machines which answer belongs to which question."
+    },
+    {
+      "id": "SCHEMA-INVALID",
+      "category": "schema",
+      "default_title": "Structured data has errors",
+      "why_it_matters": "The site has machine-readable data, but parts of it cannot be read or are wrong. Tools may skip all of it."
+    },
+    {
+      "id": "CITE-FAQ-ANSWERS-NOT-IN-HTML",
+      "category": "ai_citability",
+      "default_title": "FAQ answers are missing from the page's HTML",
+      "why_it_matters": "Visitors can open your answers with a click, but many AI crawlers see only the questions. Your best material for being quoted is invisible to them."
+    },
+    {
+      "id": "CITE-NO-ANSWER-BLOCKS",
+      "category": "ai_citability",
+      "default_title": "No short answers an assistant could quote",
+      "why_it_matters": "Assistants quote passages that answer one question completely. Your pages do not have such passages yet, so there is little to pick up."
+    },
+    {
+      "id": "EEAT-NO-AUTHOR",
+      "category": "content_eeat",
+      "default_title": "Content has no named author",
+      "why_it_matters": "People and search engines trust advice more when a real, qualified person stands behind it. Nobody is named on these pages."
+    },
+    {
+      "id": "EEAT-ABOUT-WEAK",
+      "category": "content_eeat",
+      "default_title": "The site does not say who is behind the business",
+      "why_it_matters": "Customers want to know who they are dealing with, and assistants look for the same thing. At the moment the site does not tell them."
+    },
+    {
+      "id": "BRAND-FEW-THIRD-PARTY-MENTIONS",
+      "category": "brand_authority",
+      "default_title": "Few other sites mention the business",
+      "why_it_matters": "Assistants trust a business more when independent sources mention it. Few of them mention yours."
+    },
+    {
+      "id": "BRAND-GBP-MISSING-OR-UNCLAIMED",
+      "category": "brand_authority",
+      "default_title": "No claimed Google Business Profile was found",
+      "why_it_matters": "This is the listing behind Google Maps and many local answers. If nobody manages it, wrong hours or a wrong phone number can stay up for years."
+    },
+    {
+      "id": "BRAND-LISTINGS-INCONSISTENT",
+      "category": "brand_authority",
+      "default_title": "Listings disagree about the name, address or phone",
+      "why_it_matters": "Assistants compare what different sites say about you. When the details disagree, they may repeat the wrong one or trust none of them."
+    },
+    {
+      "id": "PLAT-SEARCH-CONSOLE-NOT-SET-UP",
+      "category": "platform_optimization",
+      "default_title": "Google Search Console is not set up",
+      "why_it_matters": "This free tool from Google shows which of your pages it has listed and what stops the others. Without it you are guessing."
+    },
+    {
+      "id": "PLAT-BING-WEBMASTER-NOT-SET-UP",
+      "category": "platform_optimization",
+      "default_title": "Bing Webmaster Tools is not set up",
+      "why_it_matters": "Bing's results feed Microsoft Copilot and are used by other assistants too. This free tool shows whether Bing has your pages."
+    }
+  ]
+}
