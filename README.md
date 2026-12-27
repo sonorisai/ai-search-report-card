@@ -39,6 +39,8 @@ $ai-search-report-card https://example.com
 
 Run it in an empty folder. It reads up to 50 pages, slowly, and follows the site's robots.txt.
 
+Your assistant will ask before it runs things. Keep those prompts on, and read each one before you say yes.
+
 ## What you get
 
 | File | What it is |

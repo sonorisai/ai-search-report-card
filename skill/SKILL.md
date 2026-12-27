@@ -5,10 +5,8 @@ allowed-tools:
   - Read
   - Grep
   - Glob
-  - Bash
   - WebFetch
   - WebSearch
-  - Write
 ---
 
 # AI Search Report Card

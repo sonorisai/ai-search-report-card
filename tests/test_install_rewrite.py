@@ -123,6 +123,21 @@ class CodexTarget(unittest.TestCase):
         self.assertEqual(rewrite_markdown(text, CODEX), text)
 
 
+class PermissionPrompts(unittest.TestCase):
+    """"allowed-tools" lets a tool run without asking. Only tools that read may be listed."""
+
+    def test_no_skill_switches_off_the_prompts(self):
+        seen = 0
+        for path in sorted(REPO.rglob("SKILL.md")):
+            head = path.read_text(encoding="utf-8").split("\n---", 1)[0]
+            self.assertTrue(head.startswith("---"), path)
+            seen += 1
+            listed = head.partition("allowed-tools:")[2]
+            for tool in ("Bash", "Write", "Edit", "PowerShell"):
+                self.assertNotRegex(listed, r"\b%s\b" % tool, str(path))
+        self.assertGreater(seen, 0)
+
+
 class WindowsForm(unittest.TestCase):
     PY = '"C:/Users/Jo Smith/.claude/skills/ai-search-report-card/.venv/Scripts/python.exe"'
 
